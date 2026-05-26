@@ -1,0 +1,72 @@
+{
+  "name": "rpa-bot-electron",
+  "version": "1.0.0",
+  "description": "Aplicación Electron para procesamiento de PDFs con Make.com y Power Automate",
+  "main": "public/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "concurrently \"cross-env BROWSER=none react-scripts start\" \"wait-on http://localhost:3000 && electron .\"",
+    "build": "react-scripts build && electron-builder",
+    "start": "electron .",
+    "react-start": "react-scripts start",
+    "react-build": "react-scripts build",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "build": {
+    "appId": "com.rpabot.electron",
+    "productName": "RPA Bot Electron",
+    "extends": null,
+    "files": [
+      "build/**/*",
+      "public/**/*",
+      "node_modules/**/*"
+    ],
+    "extraMetadata": {
+      "main": "public/main.js"
+    },
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "sign": null,
+      "target": [
+        "NSIS",
+        "portable"
+      ]
+    }
+  },
+  "dependencies": {
+    "axios": "^1.6.8",
+    "electron-is-dev": "^2.0.0",
+    "electron-store": "^8.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.1",
+    "react-scripts": "5.0.1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.4",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.1",
+    "wait-on": "^7.0.1"
+  }
+}
